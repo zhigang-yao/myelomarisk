@@ -1,0 +1,96 @@
+===== Part1 Baseline Processing (PheWAS-aligned QC) =====
+Start time: 2026-03-18 20:50:14 
+
+Loaded tables.
+
+Derived biomarkers created: albumin_globulin_ratio, corrected_calcium
+
+Analysis biomarker keys (requested):
+ white_blood_cell_count, neutrophil_count, neutrophil_percentage, lymphocyte_percentage, monocyte_count, eosinophil_count, red_blood_cell_count, haemoglobin, haematocrit, reticulocyte_count, mean_reticulocyte_volume, mean_corpuscular_volume, mean_corpuscular_haemoglobin, red_blood_cell_width, mean_sphered_cell_volume, total_protein, albumin, albumin_globulin_ratio, cystatin_c, corrected_calcium 
+
+Biomarker missingness threshold: 20 %
+
+PheWAS-style candidate biomarkers for baseline CC: 63
+After merging base tables, N = 502175 
+Raw events (before exclusions), event=1: 1371 
+
+After excluding prevalent MM / baseline cancer / invalid follow-up:
+  N = 455547 
+  events = 1173 
+
+Biomarker missingness filtering:
+  Removed (missing > 20 %): 4 
+  Kept: 59 
+
+[OK] Saved: kept_biomarkers_baseline.rds -> ../data_processed 
+
+After biomarker complete-case on kept biomarkers:
+  N = 299035 
+  events = 768 
+
+[OK] Saved: ukb_analysis_biomarker_cc.rds -> ../data_processed 
+
+Covariate missingness (post biomarker-CC) written to: Part_1_Table/baseline_covariate_missing_rate.csv 
+
+Final baseline dataset (PheWAS-aligned):
+  N = 299035 
+  Incident MM = 768 
+  Controls    = 298267 
+  Kept biomarkers = 59 
+
+[OK] Saved: ukb_analysis.rds -> ../data_processed 
+
+[OK] Saved: ukb_analysis_2year_exclusion.rds -> ../data_processed 
+  N = 298986  events = 719 
+
+[OK] Saved: ukb_analysis_fine_gray.rds -> ../data_processed 
+  N = 299035  fg_event=1: 768  fg_event=2: 23724  fg_event=0: 274543 
+
+
+TableOne summary:
+                           Stratified by mm_group
+                            level                      No MM                 Incident MM         p      test   
+  n                                                    298,267                 768                             
+  sex (%)                   Female                      142294 (47.7)          269 (35.0)        <0.001        
+                            Male                        155973 (52.3)          499 (65.0)                      
+  ethnic (%)                Non-white                    15167 ( 5.1)           35 ( 4.6)         0.560        
+                            White                       283100 (94.9)          733 (95.4)                      
+  education_college (%)     No                          200144 (67.1)          512 (66.7)         0.827        
+                            Yes                          98123 (32.9)          256 (33.3)                      
+  income (%)                Less than 18,000             55086 (18.5)          176 (22.9)        <0.001        
+                            18,000 to 30,999             63729 (21.4)          177 (23.0)                      
+                            31,000 to 51,999            109541 (36.7)          292 (38.0)                      
+                            52,000 to 100,000            55188 (18.5)          100 (13.0)                      
+                            Greater than 100,000         14723 ( 4.9)           23 ( 3.0)                      
+  age (mean (SD))                                        55.98 (8.17)        60.58 (6.81)        <0.001        
+  tdi (median [IQR])                                     -2.16 [-3.65, 0.50] -2.38 [-3.81, 0.02]  0.011 nonnorm
+  smoking (%)               non-smoker                  166278 (55.7)          413 (53.8)         0.288        
+                            smoker                      131989 (44.3)          355 (46.2)                      
+  drinking_frequency (%)    Daily or almost daily        61343 (20.6)          146 (19.0)         0.062        
+                            Three or four times a week   70718 (23.7)          170 (22.1)                      
+                            Once or twice a week         78761 (26.4)          221 (28.8)                      
+                            One to three times a month   32766 (11.0)           74 ( 9.6)                      
+                            Special occasions only       32309 (10.8)           81 (10.5)                      
+                            Never                        22370 ( 7.5)           76 ( 9.9)                      
+  sleep_duration_cat (%)    long-sleep                   21700 ( 7.3)           75 ( 9.8)         0.029        
+                            normal-sleep                201994 (67.7)          508 (66.1)                      
+                            short-sleep                  74573 (25.0)          185 (24.1)                      
+  ipaq_activity_group (%)   Low                          43210 (14.5)          113 (14.7)         0.981        
+                            Middle                       94207 (31.6)          241 (31.4)                      
+                            High                        160850 (53.9)          414 (53.9)                      
+  BMI (mean (SD))                                        27.53 (4.75)        27.98 (4.51)         0.009        
+  baseline_cvd (%)          No                          277538 (93.1)          692 (90.1)         0.002        
+                            Yes                          20729 ( 6.9)           76 ( 9.9)                      
+  baseline_t2d (%)          No                          290293 (97.3)          749 (97.5)         0.818        
+                            Yes                           7974 ( 2.7)           19 ( 2.5)                      
+  baseline_hypertension (%) No                          218195 (73.2)          522 (68.0)         0.001        
+                            Yes                          80072 (26.8)          246 (32.0)                      
+  family_has_cancer (%)     No                          195587 (65.6)          494 (64.3)         0.490        
+                            Yes                         102680 (34.4)          274 (35.7)                      
+  prs_tertile (%)           T1_Low                       99463 (33.3)          216 (28.1)        <0.001        
+                            T2_Medium                    99435 (33.3)          243 (31.6)                      
+                            T3_High                      99369 (33.3)          309 (40.2)                      
+[OK] Saved: TableOne.csv -> Part_1_Table 
+
+
+End time: 2026-03-18 20:51:52 
